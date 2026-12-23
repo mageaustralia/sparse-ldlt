@@ -1,8 +1,7 @@
 [package]
 name = "sparse-ldlt"
-version = "0.3.5"
+version = "0.4.0"
 edition = "2021"
-rust-version = "1.75"
 license = "MIT"
 authors = ["Matthew Campbell <mcampbell@mageaustralia.com.au>"]
 description = "Pure-Rust, dependency-free sparse symmetric-indefinite LDLᵀ factorization with signed pivots (matrix inertia) and solve."

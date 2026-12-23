@@ -123,6 +123,11 @@ criterion is a dev-dependency only. It is not part of what you download.
 
 ## Provenance
 
+**Changed in 0.4.0:** the factorization core and the ordering were rewritten. Versions 0.3.x followed the structure of
+Tim Davis's LGPL `ldl.c` more closely than their MIT label allowed for, so they are yanked; use 0.4.0 or later. Behaviour
+differences: a different factorization method (left-looking supernodal), a different AMD column order, and no declared
+minimum Rust version (tested with 1.97 and later).
+
 This is an independent implementation. It does not copy or translate code from Tim Davis's LDL
 or from `sprs-ldl`. [PROVENANCE.md](PROVENANCE.md) records how the current code was written.
 
