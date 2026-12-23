@@ -18,9 +18,9 @@ signs matter:
   eigenvalues below `σ` (a Sturm count);
 - quasi-definite systems from interior-point methods.
 
-It implements the up-looking elimination-tree method described in T. A. Davis, *Direct Methods
-for Sparse Linear Systems* (SIAM, 2006). It has no runtime dependencies, uses no `unsafe` code
-and builds on stable Rust.
+It is a left-looking supernodal factorization: columns of `L` with the same structure are
+grouped into dense panels, and each panel collects its updates from the earlier ones. It has no
+runtime dependencies, uses no `unsafe` code and builds on stable Rust.
 
 ## Usage
 
@@ -59,8 +59,8 @@ let f = SparseLdlt::factor_perm(n, &col_ptr, &row_idx, &values, &order).unwrap()
 let x = f.solve(&b).unwrap();
 ```
 
-On one machine, a random 2%-dense matrix with n = 1024 took about 0.27 s to factor without
-ordering and about 70 ms with it. On banded matrices, ordering makes little difference. Run
+On one machine, a random 2%-dense matrix with n = 1024 took about 44 ms to factor without
+ordering and about 11 ms with it. On banded matrices, ordering makes little difference. Run
 `cargo bench` to measure on yours.
 
 A symmetric permutation does not change the inertia, so the negative-pivot count is the same
@@ -114,6 +114,8 @@ Every failure is an `LdltError`, never a panic:
   `corpus-tests` feature, the test also factors every `.mtx` file in the directory named by
   `CK_LDLT_CORPUS_DIR`.
 - **Ordering** (`tests/ordering.rs`): AMD reduces fill and never changes the inertia.
+- **Dense reference** (`tests/dense_reference.rs`): pivots, solutions, fill counts and collapsed
+  columns agree with a dense LDLᵀ on random matrices.
 - **Benchmarks** (`cargo bench`, using criterion): factor and solve times against n, for
   banded and random patterns, with and without AMD.
 
@@ -121,8 +123,8 @@ criterion is a dev-dependency only. It is not part of what you download.
 
 ## Provenance
 
-This is an independent implementation, written from the published description of the method
-in Davis (2006). It does not copy or translate code from Tim Davis's LDL or from `sprs-ldl`.
+This is an independent implementation. It does not copy or translate code from Tim Davis's LDL
+or from `sprs-ldl`. [PROVENANCE.md](PROVENANCE.md) records how the current code was written.
 
 It was written by [MAGE Engineering](https://mageengineering.com.au/) for its FEM Analysis
 Studio, where it replaced an LGPL-licensed dependency.
